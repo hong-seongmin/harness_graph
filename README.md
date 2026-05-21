@@ -46,16 +46,30 @@ Screenshot capture rules are documented in [docs/screenshots.md](docs/screenshot
 flowchart LR
   User[Analyst] --> Web[Next.js UI]
   Web --> API[FastAPI API]
+
   API --> DB[(Postgres metadata)]
   API --> Artifacts[(Artifact store)]
-  API --> Worker[Worker]
-  Worker --> LangGraph[LangGraph workflows]
+  API --> Qdrant[(Qdrant semantic index)]
+  API --> Neo4j[(Neo4j graph)]
+
+  API --> Investigate[Adaptive retrieval and answer synthesis]
+  Investigate --> Qdrant
+  Investigate --> Neo4j
+  Investigate --> Artifacts
+
+  API --> Runs[Analysis and report runs]
+  Runs --> Worker[Background worker]
+  Worker --> LangGraph[LangGraph analysis workflows]
+  Worker --> ReportAgent[Deep Agents or deterministic report runner]
+
   LangGraph --> Core[harnessgraph analyzers]
   Core --> TargetRepos[Read-only target repos]
   Core --> Artifacts
-  LangGraph --> Qdrant[(Qdrant semantic index)]
-  LangGraph --> Neo4j[(Neo4j graph)]
-  LangGraph --> Reports[Evidence-checked reports]
+  Core --> Qdrant
+  Core --> Neo4j
+
+  ReportAgent --> Reports[Evidence-checked reports]
+  Reports --> Artifacts
   Reports --> Web
 ```
 

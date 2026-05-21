@@ -1,0 +1,166 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: harnessgraph
+      POSTGRES_PASSWORD: harnessgraph
+      POSTGRES_DB: harnessgraph
+    ports:
+      - "127.0.0.1:${HARNESSGRAPH_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harnessgraph -d harnessgraph"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HARNESSGRAPH_QDRANT_HTTP_PORT:-6333}:6333"
+      - "127.0.0.1:${HARNESSGRAPH_QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5-community
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/harnessgraph
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "127.0.0.1:${HARNESSGRAPH_NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${HARNESSGRAPH_NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p harnessgraph 'RETURN 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+    image: harnessgraph-python:local
+    restart: unless-stopped
+    profiles: ["app"]
+    working_dir: /app
+    volumes:
+      - ..:/app
+    environment:
+      HARNESSGRAPH_DATABASE_URL: postgresql+asyncpg://harnessgraph:harnessgraph@postgres:5432/harnessgraph
+      HARNESSGRAPH_QDRANT_URL: http://qdrant:6333
+      HARNESSGRAPH_NEO4J_URI: bolt://neo4j:7687
+      HARNESSGRAPH_NEO4J_USER: neo4j
+      HARNESSGRAPH_NEO4J_PASSWORD: harnessgraph
+      HARNESSGRAPH_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://0.0.0.0:3000,http://localhost:3001,http://127.0.0.1:3001,http://0.0.0.0:3001
+      HARNESSGRAPH_EMBEDDING_PROVIDER: openai
+      HARNESSGRAPH_LLM_PROVIDER: ${HARNESSGRAPH_LLM_PROVIDER:-openai}
+      HARNESSGRAPH_LLM_MODEL: ${HARNESSGRAPH_LLM_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_REPORT_AGENT_MODE: ${HARNESSGRAPH_REPORT_AGENT_MODE:-deepagents}
+      HARNESSGRAPH_REPORT_MODEL: ${HARNESSGRAPH_REPORT_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_SURFACE_MODEL: ${HARNESSGRAPH_SURFACE_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_BEHAVIOR_MODEL: ${HARNESSGRAPH_BEHAVIOR_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_IMPLICATION_MODEL: ${HARNESSGRAPH_IMPLICATION_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_WRITER_MODEL: ${HARNESSGRAPH_WRITER_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_CHECKER_MODEL: ${HARNESSGRAPH_CHECKER_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_REPORT_CRITIC_MODEL: ${HARNESSGRAPH_REPORT_CRITIC_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_REPORT_SECONDARY_MODEL: ${HARNESSGRAPH_REPORT_SECONDARY_MODEL:-gpt-4.1-nano}
+      HARNESSGRAPH_REPORT_MAX_REFINEMENT_ROUNDS: ${HARNESSGRAPH_REPORT_MAX_REFINEMENT_ROUNDS:-2}
+      HARNESSGRAPH_REPORT_NODE_TIMEOUT_SECONDS: ${HARNESSGRAPH_REPORT_NODE_TIMEOUT_SECONDS:-600}
+      HARNESSGRAPH_REPORT_STALE_RUN_SECONDS: ${HARNESSGRAPH_REPORT_STALE_RUN_SECONDS:-600}
+      HARNESSGRAPH_DEMO_MODE: ${HARNESSGRAPH_DEMO_MODE:-local}
+      HARNESSGRAPH_PUBLIC_READ_ONLY: ${HARNESSGRAPH_PUBLIC_READ_ONLY:-0}
+      HARNESSGRAPH_DEMO_UNLOCK_CODE_HASH: ${HARNESSGRAPH_DEMO_UNLOCK_CODE_HASH:-}
+      HARNESSGRAPH_DAILY_OPENAI_USD_CAP: ${HARNESSGRAPH_DAILY_OPENAI_USD_CAP:-2.00}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    command: >
+      bash -lc "python3 -m pip install --no-cache-dir -e '.[api]' &&
+      harnessgraph db init &&
+      uvicorn apps.api.harnessgraph_api.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:${HARNESSGRAPH_API_PORT:-8010}:8000"
+    depends_on:
+      - postgres
+      - qdrant
+      - neo4j
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+    image: harnessgraph-python:local
+    restart: unless-stopped
+    profiles: ["app"]
+    working_dir: /app
+    volumes:
+      - ..:/app
+    environment:
+      HARNESSGRAPH_DATABASE_URL: postgresql+asyncpg://harnessgraph:harnessgraph@postgres:5432/harnessgraph
+      HARNESSGRAPH_QDRANT_URL: http://qdrant:6333
+      HARNESSGRAPH_NEO4J_URI: bolt://neo4j:7687
+      HARNESSGRAPH_NEO4J_USER: neo4j
+      HARNESSGRAPH_NEO4J_PASSWORD: harnessgraph
+      HARNESSGRAPH_WORKER_ENABLE_INDEXES: "1"
+      HARNESSGRAPH_EMBEDDING_PROVIDER: openai
+      HARNESSGRAPH_LLM_PROVIDER: ${HARNESSGRAPH_LLM_PROVIDER:-openai}
+      HARNESSGRAPH_LLM_MODEL: ${HARNESSGRAPH_LLM_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_REPORT_AGENT_MODE: ${HARNESSGRAPH_REPORT_AGENT_MODE:-deepagents}
+      HARNESSGRAPH_REPORT_MODEL: ${HARNESSGRAPH_REPORT_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_SURFACE_MODEL: ${HARNESSGRAPH_SURFACE_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_BEHAVIOR_MODEL: ${HARNESSGRAPH_BEHAVIOR_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_IMPLICATION_MODEL: ${HARNESSGRAPH_IMPLICATION_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_WRITER_MODEL: ${HARNESSGRAPH_WRITER_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_CHECKER_MODEL: ${HARNESSGRAPH_CHECKER_MODEL:-gpt-5-nano}
+      HARNESSGRAPH_REPORT_CRITIC_MODEL: ${HARNESSGRAPH_REPORT_CRITIC_MODEL:-gpt-5-mini}
+      HARNESSGRAPH_REPORT_SECONDARY_MODEL: ${HARNESSGRAPH_REPORT_SECONDARY_MODEL:-gpt-4.1-nano}
+      HARNESSGRAPH_REPORT_MAX_REFINEMENT_ROUNDS: ${HARNESSGRAPH_REPORT_MAX_REFINEMENT_ROUNDS:-2}
+      HARNESSGRAPH_REPORT_NODE_TIMEOUT_SECONDS: ${HARNESSGRAPH_REPORT_NODE_TIMEOUT_SECONDS:-600}
+      HARNESSGRAPH_REPORT_STALE_RUN_SECONDS: ${HARNESSGRAPH_REPORT_STALE_RUN_SECONDS:-600}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    command: >
+      bash -lc "python3 -m pip install --no-cache-dir -e '.[api]' &&
+      harnessgraph worker run"
+    depends_on:
+      - postgres
+      - qdrant
+      - neo4j
+
+  web:
+    image: node:22-bookworm-slim
+    restart: unless-stopped
+    profiles: ["app"]
+    working_dir: /app
+    volumes:
+      - ..:/app
+    environment:
+      HARNESSGRAPH_PUBLIC_HOST: ${HARNESSGRAPH_PUBLIC_HOST:-localhost}
+      HARNESSGRAPH_API_PORT: ${HARNESSGRAPH_API_PORT:-8010}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-}
+      NEXT_PUBLIC_WS_BASE_URL: ${NEXT_PUBLIC_WS_BASE_URL:-}
+      CI: "true"
+    command: >
+      bash -lc "export NEXT_PUBLIC_API_BASE_URL=\"$${NEXT_PUBLIC_API_BASE_URL:-http://$${HARNESSGRAPH_PUBLIC_HOST}:$${HARNESSGRAPH_API_PORT}}\" &&
+      export NEXT_PUBLIC_WS_BASE_URL=\"$${NEXT_PUBLIC_WS_BASE_URL:-ws://$${HARNESSGRAPH_PUBLIC_HOST}:$${HARNESSGRAPH_API_PORT}}\" &&
+      corepack enable &&
+      pnpm install &&
+      pnpm --dir apps/web exec next dev --hostname 0.0.0.0 --port 3001"
+    ports:
+      - "127.0.0.1:${HARNESSGRAPH_WEB_PORT:-3001}:3001"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  neo4j-data:
+  neo4j-logs:

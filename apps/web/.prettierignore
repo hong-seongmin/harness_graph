@@ -1,0 +1,8 @@
+.next/
+.next-docker/
+.next-dev-*/
+.tsconfig-dev-*.json
+coverage/
+node_modules/
+next-env.d.ts
+*.tsbuildinfo

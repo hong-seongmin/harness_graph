@@ -1,0 +1,117 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.tmp
+*~
+
+# Local env, credentials, and private deployment material
+.env
+.env.*
+!.env.example
+!.env.sample
+.harnessgraph-*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cert
+*secret*
+*credential*
+*token*
+
+# Local agent / prompt operations
+/AGENTS.md
+/DESIGN.md
+/CLAUDE.md
+/GEMINI.md
+/.agents/
+/.claude/
+/.codex/
+/prompts/
+/skills/
+.omx/
+.gstack/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Logs and local runtime files
+*.log
+*.pid
+*.sock
+
+# Browser / QA artifacts
+.playwright-mcp/
+/investigate-*.yml
+/repos-page.yml
+/page-*.yml
+/root-dashboard.md
+/*.png
+docs/assets/screenshots/raw/
+docs/assets/screenshots/*.tmp.*
+docs/release/
+playwright-report/
+test-results/
+
+# Frontend
+node_modules/
+.pnpm-store/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/.next-docker/
+apps/web/.next-dev-*/
+apps/web/.tsconfig-dev-*.json
+apps/web/coverage/
+apps/web/playwright-report/
+apps/web/test-results/
+apps/web/.turbo/
+*.tsbuildinfo
+git_.txt
+
+# Local data, generated reports, indexes, and target repo clones
+data/
+reports/
+research/repos/
+research/docs/
+research/papers/*.pdf
+
+# Database/vector volumes and exports
+postgres-data/
+neo4j-data/
+qdrant-storage/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+*.sql.gz
+
+# Large archives and generated bundles
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+*.parquet
+*.pkl
+
+# Keep curated public examples and research metadata trackable.
+!examples/
+!examples/**
+!research/notes/
+!research/notes/**
+!research/sources.json

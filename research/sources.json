@@ -1,0 +1,216 @@
+{
+  "papers": [
+    {
+      "id": "inside-the-scaffold",
+      "title": "Inside the Scaffold: A Source-Code Taxonomy of Coding Agent Architectures",
+      "url": "https://arxiv.org/abs/2604.03515",
+      "pdf_url": "https://arxiv.org/pdf/2604.03515",
+      "local": "research/papers/inside-the-scaffold-2604.03515.pdf",
+      "tags": ["agent-harness", "taxonomy", "source-grounded-analysis"]
+    },
+    {
+      "id": "building-ai-coding-agents-terminal",
+      "title": "Building Effective AI Coding Agents for the Terminal",
+      "url": "https://arxiv.org/abs/2603.05344",
+      "pdf_url": "https://arxiv.org/pdf/2603.05344",
+      "local": "research/papers/building-ai-coding-agents-terminal-2603.05344.pdf",
+      "tags": ["terminal-agent", "harness", "context-engineering"]
+    },
+    {
+      "id": "architectural-design-decisions-agent-harnesses",
+      "title": "Architectural Design Decisions in AI Agent Harnesses",
+      "url": "https://arxiv.org/html/2604.18071v1",
+      "pdf_url": "https://arxiv.org/pdf/2604.18071",
+      "local": "research/papers/architectural-design-decisions-agent-harnesses-2604.18071.pdf",
+      "tags": ["agent-harness", "architecture", "empirical-study"]
+    },
+    {
+      "id": "kg-repo-level-code-generation",
+      "title": "Knowledge Graph Based Repository-Level Code Generation",
+      "url": "https://arxiv.org/html/2505.14394v1",
+      "pdf_url": "https://arxiv.org/pdf/2505.14394",
+      "local": "research/papers/kg-repo-level-code-generation-2505.14394.pdf",
+      "tags": ["knowledge-graph", "repo-level-code", "hybrid-retrieval"]
+    },
+    {
+      "id": "repohyper",
+      "title": "RepoHyper: Search-Expand-Refine on Semantic Graphs for Repository-Level Code Completion",
+      "url": "https://arxiv.org/abs/2403.06095",
+      "pdf_url": "https://arxiv.org/pdf/2403.06095",
+      "local": "research/papers/repohyper-2403.06095.pdf",
+      "tags": ["repo-semantic-graph", "graph-expansion", "code-retrieval"]
+    },
+    {
+      "id": "llm-agents-improve-semantic-code-search",
+      "title": "LLM Agents Improve Semantic Code Search",
+      "url": "https://arxiv.org/abs/2408.11058",
+      "pdf_url": "https://arxiv.org/pdf/2408.11058",
+      "local": "research/papers/llm-agents-improve-semantic-code-search-2408.11058.pdf",
+      "tags": ["semantic-code-search", "agentic-rag", "query-expansion"]
+    },
+    {
+      "id": "blended-rag",
+      "title": "Blended RAG: Improving RAG Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+      "url": "https://arxiv.org/abs/2404.07220",
+      "pdf_url": "https://arxiv.org/pdf/2404.07220",
+      "local": "research/papers/blended-rag-2404.07220.pdf",
+      "tags": ["rag", "hybrid-retrieval", "dense-sparse"]
+    }
+  ],
+  "repos": [
+    {
+      "id": "oh-my-codex",
+      "url": "https://github.com/Yeachan-Heo/oh-my-codex",
+      "local": "research/repos/oh-my-codex",
+      "full_history": true,
+      "role": "primary-target"
+    },
+    {
+      "id": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "local": "research/repos/superpowers",
+      "full_history": true,
+      "role": "primary-target"
+    },
+    {
+      "id": "openai-codex",
+      "url": "https://github.com/openai/codex",
+      "local": "research/repos/openai-codex",
+      "full_history": false,
+      "role": "codex-reference"
+    },
+    {
+      "id": "opendev",
+      "url": "https://github.com/opendev-to/opendev",
+      "local": "research/repos/opendev",
+      "full_history": false,
+      "role": "harness-reference"
+    },
+    {
+      "id": "awesome-ai-anatomy",
+      "url": "https://github.com/NeuZhou/awesome-ai-anatomy",
+      "local": "research/repos/awesome-ai-anatomy",
+      "full_history": false,
+      "role": "teardown-reference"
+    },
+    {
+      "id": "understand-anything",
+      "url": "https://github.com/Lum1104/Understand-Anything",
+      "local": "research/repos/understand-anything",
+      "full_history": false,
+      "role": "repo-understanding-reference"
+    },
+    {
+      "id": "code-graph-analysis-pipeline",
+      "url": "https://github.com/JohT/code-graph-analysis-pipeline",
+      "local": "research/repos/code-graph-analysis-pipeline",
+      "full_history": false,
+      "role": "code-graph-reference"
+    },
+    {
+      "id": "codecohesion",
+      "url": "https://github.com/paulrayner/codecohesion",
+      "local": "research/repos/codecohesion",
+      "full_history": false,
+      "role": "evolution-reference"
+    },
+    {
+      "id": "coderag",
+      "url": "https://github.com/jonnoc/coderag",
+      "local": "research/repos/coderag",
+      "full_history": false,
+      "role": "code-rag-reference"
+    },
+    {
+      "id": "code-graph-rag-mcp",
+      "url": "https://github.com/er77/code-graph-rag-mcp",
+      "local": "research/repos/code-graph-rag-mcp",
+      "full_history": false,
+      "role": "mcp-reference"
+    },
+    {
+      "id": "graphiti",
+      "url": "https://github.com/getzep/graphiti",
+      "local": "research/repos/graphiti",
+      "full_history": false,
+      "role": "temporal-graph-reference"
+    },
+    {
+      "id": "qdrant-demo-code-search",
+      "url": "https://github.com/qdrant/demo-code-search",
+      "local": "research/repos/qdrant-demo-code-search",
+      "full_history": false,
+      "role": "qdrant-code-search-reference"
+    },
+    {
+      "id": "repohyper",
+      "url": "https://github.com/FSoft-AI4Code/RepoHyper",
+      "local": "research/repos/repohyper",
+      "full_history": false,
+      "role": "repo-graph-paper-implementation"
+    },
+    {
+      "id": "awesome-graphrag",
+      "url": "https://github.com/DEEP-PolyU/Awesome-GraphRAG",
+      "local": "research/repos/awesome-graphrag",
+      "full_history": false,
+      "role": "graphrag-reference-list"
+    }
+  ],
+  "docs": [
+    {
+      "id": "langgraph-graph-api",
+      "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "local": "research/docs/langgraph-graph-api.html",
+      "tags": ["langgraph", "state", "migration"]
+    },
+    {
+      "id": "langgraph-persistence",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "local": "research/docs/langgraph-persistence.html",
+      "tags": ["langgraph", "checkpoint", "state"]
+    },
+    {
+      "id": "qdrant-code-search",
+      "url": "https://qdrant.tech/documentation/tutorials-search-engineering/code-search/",
+      "local": "research/docs/qdrant-code-search.html",
+      "tags": ["qdrant", "code-search"]
+    },
+    {
+      "id": "langchain-qdrant",
+      "url": "https://docs.langchain.com/oss/python/integrations/vectorstores/qdrant",
+      "local": "research/docs/langchain-qdrant.html",
+      "tags": ["qdrant", "langchain", "hybrid-retrieval"]
+    },
+    {
+      "id": "codex-cli",
+      "url": "https://developers.openai.com/codex/cli",
+      "local": "research/docs/codex-cli.html",
+      "tags": ["codex", "cli"]
+    },
+    {
+      "id": "codex-agents-md",
+      "url": "https://developers.openai.com/codex/guides/agents-md",
+      "local": "research/docs/codex-agents-md.html",
+      "tags": ["codex", "agents-md"]
+    },
+    {
+      "id": "codex-skills",
+      "url": "https://developers.openai.com/codex/skills",
+      "local": "research/docs/codex-skills.html",
+      "tags": ["codex", "skills"]
+    },
+    {
+      "id": "codex-slash-commands",
+      "url": "https://developers.openai.com/codex/cli/slash-commands",
+      "local": "research/docs/codex-slash-commands.html",
+      "tags": ["codex", "commands"]
+    },
+    {
+      "id": "codex-security",
+      "url": "https://developers.openai.com/codex/agent-approvals-security",
+      "local": "research/docs/codex-agent-approvals-security.html",
+      "tags": ["codex", "security", "sandbox"]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Release
+
+Fixture release note.

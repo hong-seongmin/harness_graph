@@ -1,0 +1,136 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harnessgraph"
+version = "0.0.0"
+description = "Evidence-backed architecture analysis for AI coding agent harness repositories."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "harnessGraph contributors" }
+]
+keywords = ["ai-agents", "repository-analysis", "architecture", "evidence", "code-search"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic-settings>=2",
+  "httpx>=0.27",
+  "SQLAlchemy[asyncio]>=2.0",
+  "asyncpg>=0.29",
+  "aiosqlite>=0.20",
+  "qdrant-client>=1.17",
+  "langchain-qdrant>=1.1",
+  "langchain-openai>=1.2",
+  "neo4j>=5.28",
+  "neo4j-graphrag>=1.10",
+  "langgraph>=1.0",
+  "langgraph-checkpoint-postgres>=3.0",
+  "psycopg[binary]>=3.2",
+  "deepagents>=0.2",
+]
+test = [
+  "pytest>=8",
+  "fastapi>=0.115",
+  "pydantic-settings>=2",
+  "httpx>=0.27",
+  "SQLAlchemy[asyncio]>=2.0",
+  "aiosqlite>=0.20",
+  "qdrant-client>=1.17",
+  "langchain-qdrant>=1.1",
+  "langchain-openai>=1.2",
+  "neo4j>=5.28",
+  "neo4j-graphrag>=1.10",
+  "langgraph>=1.0",
+  "langgraph-checkpoint-postgres>=3.0",
+  "psycopg[binary]>=3.2",
+  "deepagents>=0.2",
+]
+dev = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic-settings>=2",
+  "httpx>=0.27",
+  "pytest>=8",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "SQLAlchemy[asyncio]>=2.0",
+  "asyncpg>=0.29",
+  "aiosqlite>=0.20",
+  "qdrant-client>=1.17",
+  "langchain-qdrant>=1.1",
+  "langchain-openai>=1.2",
+  "neo4j>=5.28",
+  "neo4j-graphrag>=1.10",
+  "langgraph>=1.0",
+  "langgraph-checkpoint-postgres>=3.0",
+  "psycopg[binary]>=3.2",
+  "deepagents>=0.2",
+]
+
+[project.scripts]
+harnessgraph = "harnessgraph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+harnessgraph = ["resources/*.json", "resources/deepagents/*/SKILL.md", "resources/deepagents/*/AGENTS.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 140
+src = ["src", "apps/api", "tests", "scripts"]
+exclude = [
+  ".git",
+  ".mypy_cache",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".venv",
+  "apps/web",
+  "data",
+  "research/repos",
+  "reports",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["harnessgraph", "apps"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/harnessgraph", "apps/api/harnessgraph_api"]
+ignore_missing_imports = true
+check_untyped_defs = false
+disallow_untyped_defs = false
+warn_unused_ignores = false
+warn_return_any = false
+no_implicit_optional = true
+exclude = [
+  "research/repos/",
+  "apps/web/",
+  "data/",
+  "reports/",
+]

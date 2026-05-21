@@ -1,0 +1,8 @@
+{
+  "name": "fixture-omx",
+  "commands": {
+    "review": {
+      "description": "Run the review workflow"
+    }
+  }
+}

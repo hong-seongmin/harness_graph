@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "repo:oh-my-codex",
+      "type": "Repo",
+      "label": "oh-my-codex",
+      "data": {
+        "repo_id": "oh-my-codex",
+        "source": "research/sources.json:61-67"
+      }
+    },
+    {
+      "id": "file:oh-my-codex:README.md",
+      "type": "File",
+      "label": "README.md",
+      "data": {
+        "path": "README.md",
+        "repo_id": "oh-my-codex",
+        "evidence_status": "sample-placeholder"
+      }
+    },
+    {
+      "id": "evidence:sample:omx-target",
+      "type": "Evidence",
+      "label": "research/sources.json:61-67",
+      "data": {
+        "path": "research/sources.json",
+        "line_start": 61,
+        "line_end": 67
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:repo:oh-my-codex:sample-evidence",
+      "source": "repo:oh-my-codex",
+      "target": "evidence:sample:omx-target",
+      "type": "SUPPORTED_BY",
+      "data": {
+        "source": "research/sources.json:61-67"
+      }
+    },
+    {
+      "id": "edge:repo:oh-my-codex:readme",
+      "source": "repo:oh-my-codex",
+      "target": "file:oh-my-codex:README.md",
+      "type": "HAS_FILE",
+      "data": {
+        "source": "sample graph shape only"
+      }
+    }
+  ]
+}

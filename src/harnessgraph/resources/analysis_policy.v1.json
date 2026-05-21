@@ -1,0 +1,206 @@
+{
+  "policy_version": "analysis_policy.v1",
+  "display_limits": {
+    "analyst_control_surfaces": 8,
+    "analyst_capability_clusters": 12,
+    "analyst_workflow_sequences": 8,
+    "analyst_steps_per_sequence": 10,
+    "analyst_events_per_theme": 8,
+    "harness_items_per_lane": 80,
+    "harness_flows": 260,
+    "snippet_lines": 8,
+    "projection_top": 28,
+    "chunk_chars": 12000,
+    "source_file_lines": 250
+  },
+  "file_surfaces": {
+    "agent_filenames": ["agents.md", "claude.md", "gemini.md"],
+    "plugin_dirs": [".codex-plugin", ".claude-plugin", ".cursor-plugin"],
+    "plugin_metadata_filenames": ["plugin.json", "marketplace.json", "gemini-extension.json"],
+    "command_keys": ["commands", "slashCommands", "slash_commands", "prompts"],
+    "source_chunk_categories": ["source"]
+  },
+  "lanes": [
+    {
+      "id": "entry_surfaces",
+      "label": "Entry Surfaces",
+      "description": "Files and plugin metadata that expose the harness to an agent runtime."
+    },
+    {
+      "id": "agent_roles",
+      "label": "Agent Roles",
+      "description": "Instruction surfaces that define how agents should behave."
+    },
+    {
+      "id": "workflows",
+      "label": "Workflows",
+      "description": "Named flows, phases, and ordered steps detected from harness documentation."
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities",
+      "description": "Skills, commands, hooks, and operational concepts that users can invoke or reuse."
+    },
+    {
+      "id": "evolution_signals",
+      "label": "Evolution Signals",
+      "description": "Git changes that show how harness surfaces and behaviors changed over time."
+    }
+  ],
+  "entity_type_to_lane": {
+    "plugin_surface": "entry_surfaces",
+    "agent_role": "agent_roles",
+    "workflow": "workflows",
+    "workflow_step": "workflows",
+    "skill": "capabilities",
+    "command": "capabilities",
+    "hook": "capabilities",
+    "concept": "capabilities"
+  },
+  "entity_priority": {
+    "plugin_surface": 10,
+    "workflow": 12,
+    "skill": 14,
+    "command": 18,
+    "agent_role": 20,
+    "hook": 24,
+    "workflow_step": 34,
+    "concept": 80
+  },
+  "canonical_score": {
+    "plugin_surface": 100,
+    "agent_role": 92,
+    "workflow": 88,
+    "skill": 84,
+    "command": 74,
+    "hook": 70,
+    "workflow_step": 58,
+    "concept": 24,
+    "default": 20
+  },
+  "workflow_source_authority": {
+    "skills": 100,
+    "agents": 95,
+    "plugin_metadata": 90,
+    "readme": 75,
+    "docs": 65,
+    "commands": 60,
+    "hooks": 55,
+    "config": 45,
+    "source": 40,
+    "other": 30,
+    "changelog_or_release_notes": 20,
+    "tests": 10
+  },
+  "workflow_rank": {
+    "step_weight": 8,
+    "max_step_bonus": 40,
+    "phase_weight": 4,
+    "max_phase_bonus": 20,
+    "evidence_bonus": 10,
+    "operational_term_weight": 3,
+    "max_operational_bonus": 18
+  },
+  "terms": {
+    "workflow": ["workflow", "workflows", "pipeline", "process", "lifecycle", "runbook"],
+    "workflow_path": ["workflow", "workflows", "runbook", "process", "phase", "pipeline", "plan", "planning"],
+    "workflow_text": ["workflow", "workflows", "runbook", "phase", "step", "pipeline", "planning", "review gate", "subagent", "delegation", "tdd", "durable state"],
+    "phase": ["phase", "step", "stage"],
+    "operational": ["delegate", "execute", "gate", "implement", "invoke", "plan", "review", "run", "step", "subagent", "test", "verify", "workflow"],
+    "harness_signal": ["agent", "agents", "automation", "claude", "codex", "command", "commands", "delegation", "gemini", "gate", "hook", "hooks", "plan", "planning", "plugin", "review", "skill", "skills", "state", "subagent", "tdd", "workflow", "workflows"]
+  },
+  "workflow_step_kind_terms": {
+    "trigger": ["trigger", "start", "input", "entry", "invoke"],
+    "planning": ["plan", "scope", "design", "decide", "prepare"],
+    "delegation": ["delegate", "subagent", "worker", "parallel", "team"],
+    "review_gate": ["review", "gate", "verify", "validate", "test", "check"],
+    "execution": ["implement", "execute", "run", "write", "edit", "apply"],
+    "output": ["report", "summary", "finish", "deliver", "output"]
+  },
+  "evolution_theme_terms": {
+    "skill_surface_evolution": ["skill", "skills"],
+    "command_surface_evolution": ["command", "commands", "prompt"],
+    "hook_runtime_evolution": ["hook", "hooks"],
+    "plugin_and_instruction_surfaces": ["plugin", "agents.md", "claude.md", "gemini.md", "cursor", "codex"],
+    "workflow_and_delegation_evolution": ["workflow", "plan", "delegate", "subagent", "review", "gate"],
+    "documentation_policy_evolution": ["readme", "docs", "documentation", "release", "changelog"]
+  },
+  "evolution_theme_labels": {
+    "skill_surface_evolution": "Skill Surface Evolution",
+    "command_surface_evolution": "Command Surface Evolution",
+    "hook_runtime_evolution": "Hook and Runtime Evolution",
+    "plugin_and_instruction_surfaces": "Plugin and Instruction Surfaces",
+    "workflow_and_delegation_evolution": "Workflow and Delegation Evolution",
+    "documentation_policy_evolution": "Documentation and Policy Evolution",
+    "repository_evolution": "Repository Evolution"
+  },
+  "command_noise": {
+    "names": ["/agents.md", "/agents", "/claude", "/constraints", "/dev/null", "/div", "/execution_loop", "/identity", "/img", "/readme", "/skill", "/skill.md", "/skills", "/style", "/success_criteria", "/www", "$cache_entries", "$desc", "$file", "$home", "$modified", "$name", "$plugin_cache_root", "$plugin_version", "$project_skills_dir", "$user", "$user_count", "$user_skills_dir", "$version"],
+    "pattern": "^(\\$[A-Z0-9_]+|/[A-Z][A-Z0-9_.-]*|/[a-z]{1,3})$",
+    "path_prefixes": ["/home/", "/usr/", "/var/", "/tmp/", "/api/"]
+  },
+  "generic_section_titles": ["approach", "background", "format", "introduction", "overview", "purpose", "rules", "scenario examples", "setup", "summary", "the approach", "the insight", "usage", "why this matters", "workflow", "workflow position"],
+  "retrieval": {
+    "query_expansions": {
+      "review": ["review", "gate", "check", "verify", "validation", "qa"],
+      "gate": ["gate", "guard", "check", "review", "validation"],
+      "durable": ["durable", "persistent", "state", "checkpoint", "artifact"],
+      "state": ["state", "checkpoint", "artifact", "context", "schema"],
+      "planning": ["planning", "plan", "planner", "workflow", "phase"],
+      "workflow": ["workflow", "process", "pipeline", "phase", "step"],
+      "subagent": ["subagent", "delegate", "delegation", "worker", "agent"],
+      "delegation": ["delegation", "delegate", "subagent", "worker", "agent"],
+      "tdd": ["tdd", "test", "tests", "red", "green", "refactor"]
+    },
+    "hybrid": {
+      "phrase_bonus": 2.0,
+      "lexical_hit_weight": 0.45,
+      "max_signal_bonus": 1.0
+    },
+    "harness_signal_score": {
+      "entity_type_bonus": 20,
+      "chunk_type_bonus": 20,
+      "term_weight": 5,
+      "max_term_bonus": 50,
+      "surface_path_bonus": 20,
+      "release_penalty": 15
+    }
+  },
+  "relations": {
+    "direct": {
+      "HAS_STEP": {
+        "confidence": 1.0,
+        "relation_source": "parent_entity_id",
+        "evidence_kind": "direct_parent",
+        "display_default": true
+      },
+      "IMPLEMENTS": {
+        "confidence": 0.8,
+        "relation_source": "skill_document_scope",
+        "evidence_kind": "source_section",
+        "display_default": true
+      },
+      "AFFECTED": {
+        "confidence": 0.8,
+        "relation_source": "git_history",
+        "evidence_kind": "change_event",
+        "display_default": true
+      },
+      "EXPOSES": {
+        "confidence": 0.75,
+        "relation_source": "same_surface_file",
+        "evidence_kind": "source_section",
+        "display_default": true
+      }
+    },
+    "weak": {
+      "confidence": 0.4,
+      "relation_source": "co_location",
+      "evidence_kind": "shared_path",
+      "display_default": false
+    }
+  },
+  "evolution": {
+    "default_max_commits": null
+  }
+}
